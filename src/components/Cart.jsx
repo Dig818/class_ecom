@@ -1,9 +1,26 @@
-import React from 'react'
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 const Cart = () => {
-  return (
-    <div>Cart</div>
-  )
-}
+  const { cart } = useContext(CartContext);
 
-export default Cart
+  if (cart.length === 0) {
+    return <h2>Your cart is empty</h2>;
+  }
+
+  return (
+    <div>
+      {cart.map((item) => (
+        <div
+          key={item.id}
+          style={{ borderBottom: "1px solid #ccc", padding: "10px" }}
+        >
+          <h3>{item.title}</h3>
+          <p>Price: ${item.price}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default Cart;

@@ -6,6 +6,9 @@ import Products from "./components/Products";
 import Dashboard from './components/Dashboard';
 import Cart from "./components/Cart";
 import ProductDetails from './components/ProductDetails';
+import Navbar from './components/Navnbar';
+import Register from './components/Register';
+import Login from './components/Login';
 
 
 function App() {
@@ -13,6 +16,7 @@ function App() {
 
   return (
     <>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -20,6 +24,8 @@ function App() {
         <Route path="/products/:id" element={<ProductDetails />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/register" element={<Register />} />
+        <Route path='/login' element={<Login />} />
       </Routes>
     </>
   );
